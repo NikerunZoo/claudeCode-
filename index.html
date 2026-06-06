@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>记账本</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- 本月汇总 -->
+    <div class="summary card">
+      <h2>📊 本月汇总</h2>
+      <div class="summary-row">
+        <div class="summary-item income">
+          <span class="label">收入</span>
+          <span class="value" id="total-income">¥0.00</span>
+        </div>
+        <div class="summary-item expense">
+          <span class="label">支出</span>
+          <span class="value" id="total-expense">¥0.00</span>
+        </div>
+      </div>
+      <div class="summary-balance">
+        结余：<span id="balance">¥0.00</span>
+      </div>
+    </div>
+
+    <!-- 记一笔 -->
+    <div class="form-section card">
+      <h2>➕ 记一笔</h2>
+      <div class="type-toggle">
+        <button id="btn-expense" class="type-btn active">支出</button>
+        <button id="btn-income" class="type-btn">收入</button>
+      </div>
+      <div class="form-row">
+        <input type="number" id="amount" placeholder="金额" step="0.01" min="0.01">
+        <input type="text" id="note" placeholder="备注（选填）" maxlength="50">
+      </div>
+      <button id="btn-save" class="btn-save">保存</button>
+      <div id="form-error" class="form-error hidden"></div>
+    </div>
+
+    <!-- 流水列表 -->
+    <div class="records-section card">
+      <h2>📋 流水</h2>
+      <div id="records-list"></div>
+      <div id="empty-hint" class="empty-hint">暂无记录，记一笔吧</div>
+    </div>
+
+  </div>
+
+  <!-- 全局错误提示条 -->
+  <div id="global-error" class="global-error hidden"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
